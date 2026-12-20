@@ -30,10 +30,9 @@ run weekly or monthly, with any more detailed work using other software.
 `maintain-btrfs` is not very customizable. It contains a number of hardcoded
 assumptions and numbers, which I think are generally reasonable. Scrubbing is
 done on all a filesystem’s devices simultaneously. Balancing does not modify
-any profiles, and has thresholds set to balance data chunks less than 30% full
-and metadata and system chunks less than 10% full. It is not possible to work
-on specific byte ranges. Patches to allow more customization are welcome
-though.
+any profiles, and has a threshold set to balance data chunks less than 30%
+full. It is not possible to work on specific byte ranges. Patches to allow more
+customization are welcome though.
 
 `maintain-btrfs` uses modern kernel APIs as of the time of writing. It may not
 work on very old kernels, even if those kernels do support btrfs.

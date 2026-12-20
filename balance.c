@@ -20,8 +20,6 @@
 static const int PROGRESS_INTERVAL = 5000;
 
 static const unsigned int DATA_USAGE_THRESHOLD = 30;
-static const unsigned int METADATA_USAGE_THRESHOLD = 10;
-static const unsigned int SYSTEM_USAGE_THRESHOLD = METADATA_USAGE_THRESHOLD;
 
 struct thread_info {
 	int fd;
@@ -48,10 +46,8 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 		.fd = fd,
 		.efd = efd,
 		.args = {
-			.flags = BTRFS_BALANCE_DATA | BTRFS_BALANCE_METADATA | BTRFS_BALANCE_SYSTEM,
+			.flags = BTRFS_BALANCE_DATA,
 			.data = { .flags = BTRFS_BALANCE_ARGS_USAGE, .usage = DATA_USAGE_THRESHOLD, },
-			.meta = { .flags = BTRFS_BALANCE_ARGS_USAGE, .usage = METADATA_USAGE_THRESHOLD, },
-			.sys = { .flags = BTRFS_BALANCE_ARGS_USAGE, .usage = SYSTEM_USAGE_THRESHOLD, },
 		},
 	};
 	thrd_t thread;

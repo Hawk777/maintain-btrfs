@@ -51,9 +51,11 @@ The scrub and statistics check operations did not detect any filesystem errors.
 An operation failed or a filesystem error was detected.
 .SH NOTES
 All operations operate on the whole filesystem, even if a subvolume is specified.
+.PP
+Metadata and system chunks are never balanced.
 .SH BUGS
-Balancing always relocates data chunks that are less than 30% full and metadata chunks that are less than 10% full.
-These thresholds ought to be configurable.
+Balancing always relocates data chunks that are less than 30% full.
+This threshold ought to be configurable.
 .SH SEE ALSO
 .BR btrfs (8),
 .BR fstrim (8)

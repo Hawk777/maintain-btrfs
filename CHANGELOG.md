@@ -3,6 +3,10 @@ Version 1.1.0
 
 * Defragmentation is no longer supported, due to general consensus being that
   it is unnecessary combined with it breaking reflinks
+* Balancing no longer balances metadata or system chunks, only data chunks,
+  because balancing metadata is not generally recommended since it can
+  sometimes reduce the number of metadata chunks enough to cause problems
+  during later use
 
 Version 1.0.1
 =============
