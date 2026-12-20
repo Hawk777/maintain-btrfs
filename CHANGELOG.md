@@ -1,3 +1,9 @@
+Version 1.1.0
+=============
+
+* Defragmentation is no longer supported, due to general consensus being that
+  it is unnecessary combined with it breaking reflinks
+
 Version 1.0.1
 =============
 

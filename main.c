@@ -10,12 +10,10 @@
 int main(int argc, char **argv) {
 	// Parse command-line parameters.
 	static int scrub = 1;
-	static int defrag = 1;
 	static int balance = 1;
 	static int trim = 1;
 	static const struct option options[] = {
 		{ .name = "no-scrub", .has_arg = no_argument, .flag = &scrub, .val = 0 },
-		{ .name = "no-defragment", .has_arg = no_argument, .flag = &defrag, .val = 0 },
 		{ .name = "no-balance", .has_arg = no_argument, .flag = &balance, .val = 0 },
 		{ .name = "no-trim", .has_arg = no_argument, .flag = &trim, .val = 0 },
 		{ .name = "verbose", .has_arg = no_argument, .flag = 0, .val = 'v' },
@@ -40,9 +38,8 @@ int main(int argc, char **argv) {
 
 				case 'h':
 					fprintf(stderr, "Usage:\n\n"
-							"%s [--no-scrub] [--no-defragment] [--no-balance] [--no-trim] [--help] mountpoint ...\n\n"
+							"%s [--no-scrub] [--no-balance] [--no-trim] [--help] mountpoint ...\n\n"
 							"--no-scrub: do not scrub the filesystem(s)\n"
-							"--no-defragment: do not defragment the filesystem(s)\n"
 							"--no-balance: do not balance the filesystem(s)\n"
 							"--no-trim: do not trim unused space\n"
 							"--verbose/-v: show verbose output during operations\n"
@@ -82,11 +79,6 @@ int main(int argc, char **argv) {
 	}
 	for(int i = optind; i != argc; ++i) {
 		ok &= do_devstats(argv[i], verbose);
-	}
-	if(defrag) {
-		for(int i = optind; i != argc; ++i) {
-			ok &= do_defrag(argv[i], verbose);
-		}
 	}
 	if(balance) {
 		for(int i = optind; i != argc; ++i) {
