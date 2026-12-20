@@ -176,9 +176,9 @@ static bool do_balance_fd(const char *mountpoint, bool verbose, int fd) {
 	return ret;
 }
 
-bool do_balance(const char *mountpoint, bool verbose) {
+bool do_balance(const char *mountpoint, bool verbose, bool first_operation) {
 	if(verbose) {
-		printf("Balance %s:\n", mountpoint);
+		printf("%sBalance %s:\n", first_operation ? "" : "\n", mountpoint);
 	}
 	int fd = open(mountpoint, O_RDONLY | O_DIRECTORY);
 	bool ret;

@@ -32,9 +32,9 @@ static bool do_trim_fd(const char *mountpoint, bool verbose, int fd) {
 	}
 }
 
-bool do_trim(const char *mountpoint, bool verbose) {
+bool do_trim(const char *mountpoint, bool verbose, bool first_operation) {
 	if(verbose) {
-		printf("Trim %s:\n", mountpoint);
+		printf("%sTrim %s:\n", first_operation ? "" : "\n", mountpoint);
 	}
 	int fd = open(mountpoint, O_RDONLY | O_DIRECTORY);
 	bool ret;

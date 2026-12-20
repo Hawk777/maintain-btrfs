@@ -288,9 +288,9 @@ static bool do_scrub_fd(const char *mountpoint, bool verbose, int fd) {
 	return ret;
 }
 
-bool do_scrub(const char *mountpoint, bool verbose) {
+bool do_scrub(const char *mountpoint, bool verbose, bool first_operation) {
 	if(verbose) {
-		printf("Scrub %s:\n", mountpoint);
+		printf("%sScrub %s:\n", first_operation ? "" : "\n", mountpoint);
 	}
 	int fd = open(mountpoint, O_RDONLY | O_DIRECTORY);
 	bool ret;

@@ -72,22 +72,27 @@ int main(int argc, char **argv) {
 
 	// Do work.
 	bool ok = true;
+	bool first_operation = true;
 	if(scrub) {
 		for(int i = optind; i != argc; ++i) {
-			ok &= do_scrub(argv[i], verbose);
+			ok &= do_scrub(argv[i], verbose, first_operation);
+			first_operation = false;
 		}
 	}
 	for(int i = optind; i != argc; ++i) {
-		ok &= do_devstats(argv[i], verbose);
+		ok &= do_devstats(argv[i], verbose, first_operation);
+		first_operation = false;
 	}
 	if(balance) {
 		for(int i = optind; i != argc; ++i) {
-			ok &= do_balance(argv[i], verbose);
+			ok &= do_balance(argv[i], verbose, first_operation);
+			first_operation = false;
 		}
 	}
 	if(trim) {
 		for(int i = optind; i != argc; ++i) {
-			ok &= do_trim(argv[i], verbose);
+			ok &= do_trim(argv[i], verbose, first_operation);
+			first_operation = false;
 		}
 	}
 

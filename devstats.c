@@ -63,7 +63,10 @@ static bool do_devstats_fd(const char *mountpoint, bool verbose, int fd) {
 	return for_each_device(mountpoint, fd, &do_devstats_one, &cookie) && cookie.ok;
 }
 
-bool do_devstats(const char *mountpoint, bool verbose) {
+bool do_devstats(const char *mountpoint, bool verbose, bool first_operation) {
+	if(verbose) {
+		printf("%sStats for %s:\n", first_operation ? "" : "\n", mountpoint);
+	}
 	int fd = open(mountpoint, O_RDONLY | O_DIRECTORY);
 	bool ret;
 	if(fd >= 0) {
