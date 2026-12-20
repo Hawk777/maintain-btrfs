@@ -21,7 +21,7 @@
 #include "ops.h"
 #include "util.h"
 
-static const int PROGRESS_INTERVAL = 5000;
+static const int PROGRESS_INTERVAL = 1000;
 
 struct thread_info {
 	int fd;

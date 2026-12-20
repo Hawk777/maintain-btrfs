@@ -7,6 +7,8 @@ Version 1.1.0
   because balancing metadata is not generally recommended since it can
   sometimes reduce the number of metadata chunks enough to cause problems
   during later use
+* Progress information is now updated every second rather than every five
+  seconds
 
 Version 1.0.1
 =============
