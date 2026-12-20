@@ -271,10 +271,12 @@ static bool do_scrub_fd(const char *mountpoint, bool verbose, int fd) {
 		int efd = eventfd(0, 0);
 		if(efd >= 0) {
 			ret = do_scrub_fd_auxfds(mountpoint, verbose, fd, sigfd, efd);
+			close(efd);
 		} else {
 			perror("eventfd");
 			ret = false;
 		}
+		close(sigfd);
 	} else {
 		perror("signalfd");
 		ret = false;
