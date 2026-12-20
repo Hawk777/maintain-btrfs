@@ -70,6 +70,7 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 
 	// Monitor.
 	bool done = false;
+	bool any_progress_shown = false;
 	while(!done) {
 		struct pollfd pfds[] = {
 			{ .fd = sigfd, .events = POLLIN, .revents = 0 },
@@ -98,6 +99,7 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 				}
 				printf("%" PRIu64 " / %" PRIu64 " expected = %u.%u%% (%" PRIu64 " considered)\r", (uint64_t) args.stat.completed, (uint64_t) args.stat.expected, permille / 10, permille % 10, (uint64_t) args.stat.considered);
 				fflush(stdout);
+				any_progress_shown = true;
 			}
 		}
 	}
@@ -109,7 +111,7 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 
 	// If we were displaying progress, print an empty line to avoid terminal
 	// corruption.
-	if(verbose) {
+	if(any_progress_shown) {
 		putchar('\n');
 	}
 
