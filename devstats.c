@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #include <linux/btrfs.h>
 #include <sys/ioctl.h>
@@ -36,10 +37,10 @@ static bool do_devstats_one(const struct btrfs_ioctl_fs_info_args *fs_info, cons
 	(void) fs_info;
 
 	struct cookie *cookie = cookie_raw;
-	struct btrfs_ioctl_get_dev_stats dev_stats = {
-		.devid = dev_info->devid,
-		.nr_items = BTRFS_DEV_STAT_VALUES_MAX,
-	};
+	struct btrfs_ioctl_get_dev_stats dev_stats;
+	memset(&dev_stats, 0, sizeof(dev_stats));
+	dev_stats.devid = dev_info->devid;
+	dev_stats.nr_items = BTRFS_DEV_STAT_VALUES_MAX;
 	if(ioctl(cookie->fd, BTRFS_IOC_GET_DEV_STATS, &dev_stats) < 0) {
 		perror(cookie->mountpoint);
 		cookie->ok = false;

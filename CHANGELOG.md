@@ -1,3 +1,8 @@
+Version 1.1.1
+=============
+
+* Kernel ioctls are performed in a more future-proof way
+
 Version 1.1.0
 =============
 

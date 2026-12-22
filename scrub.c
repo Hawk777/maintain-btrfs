@@ -152,7 +152,9 @@ static bool do_scrub_fd_auxfds(const char *mountpoint, bool verbose, int fd, int
 					fputs("  ", stdout);
 				}
 				printf("[%" PRIu64 "]: ", (uint64_t) ti->args.devid);
-				struct btrfs_ioctl_scrub_args args = { .devid = ti->args.devid, };
+				struct btrfs_ioctl_scrub_args args;
+				memset(&args, 0, sizeof(args));
+				args.devid = ti->args.devid;
 				const struct btrfs_ioctl_scrub_args *report_args;
 				if(atomic_load_explicit(&ti->done, memory_order_acquire)) {
 					report_args = &ti->args;

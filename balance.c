@@ -45,11 +45,11 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 	struct thread_info ti = {
 		.fd = fd,
 		.efd = efd,
-		.args = {
-			.flags = BTRFS_BALANCE_DATA,
-			.data = { .flags = BTRFS_BALANCE_ARGS_USAGE, .usage = DATA_USAGE_THRESHOLD, },
-		},
 	};
+	memset(&ti.args, 0, sizeof(ti.args));
+	ti.args.flags = BTRFS_BALANCE_DATA,
+	ti.args.data.flags = BTRFS_BALANCE_ARGS_USAGE;
+	ti.args.data.usage = DATA_USAGE_THRESHOLD;
 	thrd_t thread;
 	switch(thrd_create(&thread, &thread_proc, &ti)) {
 		case thrd_success:
@@ -90,6 +90,7 @@ static bool do_balance_fd_auxfds(const char *mountpoint, bool verbose, int fd, i
 		}
 		if(verbose) {
 			struct btrfs_ioctl_balance_args args;
+			memset(&args, 0, sizeof(args));
 			if(ioctl(fd, BTRFS_IOC_BALANCE_PROGRESS, &args) >= 0) {
 				unsigned int permille;
 				if(!args.stat.expected) {

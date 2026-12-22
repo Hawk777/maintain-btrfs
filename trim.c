@@ -3,6 +3,7 @@
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <unistd.h>
 #include <linux/fs.h>
 #include <sys/ioctl.h>
@@ -11,11 +12,11 @@
 #include "ops.h"
 
 static bool do_trim_fd(const char *mountpoint, bool verbose, int fd) {
-	struct fstrim_range args = {
-		.start = 0,
-		.len = (uint64_t) -1,
-		.minlen = 0,
-	};
+	struct fstrim_range args;
+	memset(&args, 0, sizeof(args));
+	args.start = 0;
+	args.len = (uint64_t) -1;
+	args.minlen = 0;
 	if(ioctl(fd, FITRIM, &args) >= 0) {
 		if(verbose) {
 			printf("%s: trimmed %" PRIu64 " unused bytes\n", mountpoint, (uint64_t) args.len);
